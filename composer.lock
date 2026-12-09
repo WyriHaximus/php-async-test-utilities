@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8930dff203617ab70e3e74e01efc4196",
+    "content-hash": "99836b575de38e0686d420a40fb58565",
     "packages": [
         {
             "name": "azjezz/psl",
@@ -9578,16 +9578,16 @@
         },
         {
             "name": "wyrihaximus/phpstan-react",
-            "version": "3.0.0",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WyriHaximus/phpstan-reactphp.git",
-                "reference": "076983ee8b90e38ec63e0b8f47f3e94996fa648b"
+                "reference": "bc1e62324fc53b91b98438f061e57f4df6f0bea1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WyriHaximus/phpstan-reactphp/zipball/076983ee8b90e38ec63e0b8f47f3e94996fa648b",
-                "reference": "076983ee8b90e38ec63e0b8f47f3e94996fa648b",
+                "url": "https://api.github.com/repos/WyriHaximus/phpstan-reactphp/zipball/bc1e62324fc53b91b98438f061e57f4df6f0bea1",
+                "reference": "bc1e62324fc53b91b98438f061e57f4df6f0bea1",
                 "shasum": ""
             },
             "require": {
@@ -9600,8 +9600,8 @@
                 "react/async": "^4.3",
                 "react/event-loop": "^1.6",
                 "react/promise": "^3.3",
-                "wyrihaximus/makefiles": "^0.15.1",
-                "wyrihaximus/test-utilities": "^14.4.0"
+                "wyrihaximus/makefiles": "^0.16.2",
+                "wyrihaximus/test-utilities": "^14.9.0"
             },
             "type": "library",
             "extra": {
@@ -9623,7 +9623,7 @@
             "description": "👎 ReactPHP extension for PHPStan",
             "support": {
                 "issues": "https://github.com/WyriHaximus/phpstan-reactphp/issues",
-                "source": "https://github.com/WyriHaximus/phpstan-reactphp/tree/3.0.0"
+                "source": "https://github.com/WyriHaximus/phpstan-reactphp/tree/3.1.0"
             },
             "funding": [
                 {
@@ -9631,7 +9631,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-04T19:46:46+00:00"
+            "time": "2026-12-09T06:25:32+00:00",
+            "published-time": "2026-12-09T08:31:37+00:00"
         },
         {
             "name": "wyrihaximus/phpstan-rules-wrapper",
