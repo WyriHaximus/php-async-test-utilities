@@ -3757,6 +3757,7 @@
         "vector",
         "verify",
         "version",
+        "version-requirement",
         "version_compare",
         "vfprintf",
         "vhosts",
