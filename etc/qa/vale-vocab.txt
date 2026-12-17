@@ -457,6 +457,10 @@ after_last
 after_last_ci
 agent-detector
 all
+allocation_count_fail_on
+allocation_count_get
+allocation_count_is_available
+allocation_count_reset
 always_assert
 andanyotherargs
 andanyothers
