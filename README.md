@@ -17,11 +17,11 @@ composer require wyrihaximus/async-test-utilities
 
 # Usage
 
-Any test file can extend `WyriHaximus\AsyncTestUtilities\TestCase` and it comes with some goodies such as random
+Any test file can extend `WyriHaximus\AsyncTestUtilities\AsyncTestCase` and it comes with some goodies such as random
 namespaces and random directories to use for file storage related tests.
 
-Since all tests are executed inside a fiber, there is a default timeout of `30` seconds. To lower or raise that timeout
-this package comes with a `TimeOut` attribute. It can be set on the class and method level. When set on both the method level it takes priority over the class level.
+Since all tests run inside a fiber, there is a default timeout of `30` seconds. To lower or raise that timeout
+this package comes with a `TimeOut` attribute. It can be set on the class and method level. When set on both, the method level takes priority over the class level.
 
 ```php
 <?php
@@ -36,9 +36,7 @@ use WyriHaximus\AsyncTestUtilities\TimeOut;
 
 use function React\Async\async;
 use function React\Async\await;
-use function React\Promise\resolve;
 use function React\Promise\Timer\sleep;
-use function time;
 
 #[TimeOut(0.3)]
 final class AsyncTestCaseTest extends AsyncTestCase
@@ -52,25 +50,23 @@ final class AsyncTestCaseTest extends AsyncTestCase
             echo 'a';
         }));
 
-        await(sleep(1));
+        await(sleep(0.5));
 
         echo 'b';
     }
-
-    public function testExpectCallableExactly(): void
-    {
-        $callable = $this->expectCallableExactly(3);
-
-        Loop::futureTick($callable);
-        Loop::futureTick($callable);
-        Loop::futureTick($callable);
-    }
-
-    public function testExpectCallableOnce(): void
-    {
-        Loop::futureTick($this->expectCallableOnce());
-    }
 }
+```
+
+Tests that wait a fixed time for something to happen fail when a CI runner stalls for a moment. Instead,
+[`waitUntil`](src/AsyncTestCase.php) looks at a condition every `0.01` seconds, the optional third argument, and returns
+as soon as it holds, or once enough polls to cover the timeout have run. It counts polls instead of reading the clock,
+so a stall uses up one poll, not the whole timeout. Keep the timeout below the test's `TimeOut`, or that ends the test first.
+Assert afterwards, so the assertion shows what went wrong:
+
+```php
+self::waitUntil(static fn (): bool => $poller->post()?->title === 'Second', 0.5);
+
+self::assertSame('Second', $poller->post()?->title);
 ```
 
 # License
