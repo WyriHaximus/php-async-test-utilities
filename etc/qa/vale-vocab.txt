@@ -1232,6 +1232,8 @@ extension_loaded
 extract
 f32
 f64
+fast_has_parent_constructor
+fast_node_named
 fastcgi_finish_request
 fbird_blob_cancel
 fclose
@@ -2660,7 +2662,6 @@ phpdoc-parser
 phpinfo
 phpstan
 phpstan-deprecation-rules
-phpstan-extensions
 phpstan-friendly-formatter
 phpstan-mockery
 phpstan-no-safe
